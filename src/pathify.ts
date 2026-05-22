@@ -4,7 +4,8 @@ import path from 'node:path';
 import {generatePaths} from './generate/generate-paths.js';
 import {normalizeOptions, type PathifyOptions} from './options.js';
 import {discoverRoutes} from './routes/discover-routes.js';
-import {extractRouteTypes} from './types/extract-route-types.js';
+import type {RouteTypes} from './types/extract-route-types.js';
+import {resolveRouteTypes} from './types/resolve-exported-types.js';
 
 export async function pathify(options: PathifyOptions): Promise<void> {
   const normalizedOptions = normalizeOptions(options, process.cwd());
@@ -18,9 +19,9 @@ export async function pathify(options: PathifyOptions): Promise<void> {
 
 async function extractTypesByFilePath(
   routes: Awaited<ReturnType<typeof discoverRoutes>>,
-): Promise<Map<string, Awaited<ReturnType<typeof extractRouteTypes>>>> {
+): Promise<Map<string, RouteTypes>> {
   const routeTypes = await Promise.all(
-    routes.map(async (route) => [route.filePath, await extractRouteTypes(route.filePath)] as const),
+    routes.map(async (route) => [route.filePath, await resolveRouteTypes(route.filePath)] as const),
   );
 
   return new Map(routeTypes);

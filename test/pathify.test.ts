@@ -10,6 +10,7 @@ import {pathify} from '../src/index.js';
 const testRoot = path.dirname(fileURLToPath(import.meta.url));
 const fixturesRoot = path.join(testRoot, 'fixtures', 'basic-pages');
 const typedFixturesRoot = path.join(testRoot, 'fixtures', 'typed-pages');
+const aliasedFixturesRoot = path.join(testRoot, 'fixtures', 'aliased-pages', 'routes');
 
 describe('pathify', () => {
   it('writes generated TypeScript output', async () => {
@@ -88,6 +89,24 @@ export const PATHS = {
     expect(generated).toContain("root: (search, hash) => buildPath('/', {search, hash}),");
     expect(generated).not.toContain('{a: number; b: string}');
     expect(generated).not.toContain('type QueryValue');
+  });
+
+  it('includes aliased re-exported Search and Hash types in generated TypeScript methods', async () => {
+    const output = await createOutputPath('aliased-paths.ts');
+
+    await pathify({
+      source: aliasedFixturesRoot,
+      output,
+    });
+
+    const generated = await fs.readFile(output, 'utf8');
+
+    expect(generated).toContain(
+      "root: (search: {a: number; b: string}, hash: 'hello' | 'prices' | 'faq' | 'contacts') => buildPath('/', {search, hash}),",
+    );
+    expect(generated).toContain(
+      "renamed: (search: {q: string}, hash: 'top') => buildPath('/renamed', {search, hash}),",
+    );
   });
 });
 

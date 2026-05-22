@@ -8,6 +8,13 @@ export type RouteTypes = {
 };
 
 export async function extractRouteTypes(filePath: string): Promise<RouteTypes> {
+  return extractNamedRouteTypes(filePath, {search: 'Search', hash: 'Hash'});
+}
+
+export async function extractNamedRouteTypes(
+  filePath: string,
+  names: {search?: string; hash?: string},
+): Promise<RouteTypes> {
   const source = await fs.readFile(filePath, 'utf8');
   const sourceFile = ts.createSourceFile(filePath, source, ts.ScriptTarget.Latest, true);
   const routeTypes: RouteTypes = {};
@@ -18,16 +25,16 @@ export async function extractRouteTypes(filePath: string): Promise<RouteTypes> {
     }
 
     if (ts.isTypeAliasDeclaration(statement)) {
-      if (statement.name.text === 'Search') {
+      if (statement.name.text === names.search) {
         routeTypes.search = statement.type.getText(sourceFile);
       }
 
-      if (statement.name.text === 'Hash') {
+      if (statement.name.text === names.hash) {
         routeTypes.hash = statement.type.getText(sourceFile);
       }
     }
 
-    if (ts.isInterfaceDeclaration(statement) && statement.name.text === 'Search') {
+    if (ts.isInterfaceDeclaration(statement) && statement.name.text === names.search) {
       routeTypes.search = interfaceToTypeLiteral(statement, sourceFile);
     }
   }
