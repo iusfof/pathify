@@ -9,6 +9,7 @@ import {pathify} from '../src/index.js';
 
 const testRoot = path.dirname(fileURLToPath(import.meta.url));
 const fixturesRoot = path.join(testRoot, 'fixtures', 'basic-pages');
+const typedFixturesRoot = path.join(testRoot, 'fixtures', 'typed-pages');
 
 describe('pathify', () => {
   it('writes generated TypeScript output', async () => {
@@ -53,6 +54,40 @@ export const PATHS = {
     expect(generated).not.toContain('type QueryValue');
     expect(generated).not.toContain(': QueryValue');
     expect(generated).toContain("orders_orderId: (orderId) =>");
+  });
+
+  it('includes direct local Search and Hash types in generated TypeScript methods', async () => {
+    const output = await createOutputPath('typed-paths.ts');
+
+    await pathify({
+      source: typedFixturesRoot,
+      output,
+    });
+
+    const generated = await fs.readFile(output, 'utf8');
+
+    expect(generated).toContain(
+      "root: (search: {a: number; b: string}, hash: 'intro' | 'pricing') => buildPath('/', {search, hash}),",
+    );
+    expect(generated).toContain(
+      "orders_orderId: (orderId: QueryValue, search: {\n  tab: 'summary' | 'details';\n}) =>",
+    );
+  });
+
+  it('omits extracted type annotations from generated JavaScript methods', async () => {
+    const output = await createOutputPath('typed-paths.js');
+
+    await pathify({
+      source: typedFixturesRoot,
+      output,
+      mode: 'js',
+    });
+
+    const generated = await fs.readFile(output, 'utf8');
+
+    expect(generated).toContain("root: (search, hash) => buildPath('/', {search, hash}),");
+    expect(generated).not.toContain('{a: number; b: string}');
+    expect(generated).not.toContain('type QueryValue');
   });
 });
 
