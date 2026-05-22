@@ -1,16 +1,16 @@
-# library-llm-boilerplate
+# Pathify
 
-A strict TypeScript library boilerplate for npm packages built with LLM agents.
+Pathify is a planned TypeScript library that will generate type-safe navigation path helpers from a user-provided folder
+and file structure.
 
-## Features
+## Planned Features
 
-- TypeScript library source in `src/`.
-- Dual ESM and CommonJS package output.
-- Generated declaration files.
-- Vitest tests and coverage.
-- ESLint and Prettier checks.
-- npm package validation with `npm pack --dry-run` and `publint`.
-- GitHub Actions CI and npm Trusted Publishing release workflow.
+- Generate a `PATHS` object from a source route directory.
+- Support TypeScript and JavaScript output modes.
+- Provide a `buildPath` helper for path params, search params, and hashes.
+- Expose both library and CLI usage.
+- Support optional ignore patterns.
+- Defer imported or re-exported `Search` and `Hash` type extraction to the final implementation phase.
 
 ## Commands
 
@@ -24,13 +24,21 @@ npm run package:check
 npm run check
 ```
 
-## Package Entry
+## Planned Library Usage
 
 ```ts
-import {createGreeting} from 'pet__library-llm-boilerplate';
+import {pathify} from 'pathify';
 
-console.log(createGreeting('Agent'));
+pathify({
+  source: './pages',
+  output: './consts/paths',
+});
 ```
+
+## Current Status
+
+The repository has been renamed and documented for Pathify. See `docs/requirements.md`, `docs/implementation-plan.md`,
+and `docs/open-questions.md` before starting implementation.
 
 ## Documentation
 

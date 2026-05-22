@@ -8,6 +8,10 @@ Run unit tests with:
 npm run test
 ```
 
+The repository currently has no unit tests because the initial boilerplate greeting test was removed after user
+confirmation. The `test` script is configured with Vitest's `--passWithNoTests` flag until Pathify implementation tests
+are added.
+
 Run coverage with:
 
 ```sh

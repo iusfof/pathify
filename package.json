@@ -1,23 +1,24 @@
 {
-  "name": "library-llm-boilerplate",
+  "name": "pathify",
   "version": "0.1.0",
-  "description": "A strict TypeScript library boilerplate for npm packages built with LLM agents.",
+  "description": "Generate type-safe navigation path helpers from a file-system route tree.",
   "license": "MIT",
   "author": "Dmitriy Ermolaev",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/iusfof/library-llm-boilerplate.git"
+    "url": "git+https://github.com/iusfof/pathify.git"
   },
   "bugs": {
-    "url": "https://github.com/iusfof/library-llm-boilerplate/issues"
+    "url": "https://github.com/iusfof/pathify/issues"
   },
-  "homepage": "https://github.com/iusfof/library-llm-boilerplate#readme",
+  "homepage": "https://github.com/iusfof/pathify#readme",
   "keywords": [
     "typescript",
-    "library",
-    "boilerplate",
-    "llm-agents"
+    "path-generation",
+    "routing",
+    "typesafe",
+    "cli"
   ],
   "engines": {
     "node": ">=20"
@@ -53,13 +54,13 @@
     "clean": "rimraf dist coverage",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lint": "eslint src test",
+    "lint": "eslint src",
     "lint-staged": "lint-staged",
     "package:check": "HUSKY=0 npm_config_cache=.npm-cache npm pack --dry-run && HUSKY=0 npm_config_cache=.npm-cache publint",
     "prepare": "husky",
     "prepublishOnly": "npm run check",
-    "test": "vitest run",
-    "test:coverage": "vitest run --coverage",
+    "test": "vitest run --passWithNoTests",
+    "test:coverage": "vitest run --coverage --passWithNoTests",
     "typecheck": "tsc --noEmit"
   },
   "lint-staged": {
