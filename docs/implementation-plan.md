@@ -116,7 +116,6 @@ explicit user approval.
 - [ ] Update `README.md` from planned usage to implemented usage.
 - [ ] Update `docs/architecture.md`, `docs/testing.md`, and `docs/release.md` if implementation changes package shape.
 - [ ] Resolve answered items in `docs/open-questions.md`.
-- [ ] Ask the user for confirmation before deleting or archiving anything from `docs/removal-candidates.md`.
 - [ ] Run `npm run check`.
 - [ ] Commit: `docs: finalize pathify implementation docs`.
 

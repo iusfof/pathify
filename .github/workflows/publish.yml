@@ -32,6 +32,5 @@ jobs:
 
             - name: Publish to npm
               run: |
-                  echo "Dry run: npm publish would run for ${GITHUB_REF_NAME}."
-                  echo "Uncomment the npm publish command after validating this workflow."
+                  echo "Publishing is disabled until the Pathify release setup is confirmed for ${GITHUB_REF_NAME}."
                   # npm publish

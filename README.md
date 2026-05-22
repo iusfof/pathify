@@ -37,9 +37,8 @@ pathify({
 
 ## Current Status
 
-The repository has been renamed and documented for Pathify, but the implementation still contains the initial
-boilerplate example. See `docs/requirements.md`, `docs/implementation-plan.md`, and `docs/open-questions.md` before
-starting implementation.
+The repository has been renamed and documented for Pathify. See `docs/requirements.md`, `docs/implementation-plan.md`,
+and `docs/open-questions.md` before starting implementation.
 
 ## Documentation
 
