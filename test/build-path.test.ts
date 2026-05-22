@@ -48,15 +48,11 @@ describe('buildPath', () => {
   });
 
   it('throws when a path parameter is missing', () => {
-    expect(() => buildPath('/orders/:orderId')).toThrow(
-      "Missing query value for path parameter 'orderId'",
-    );
+    expect(() => buildPath('/orders/:orderId')).toThrow("Missing query value for path parameter 'orderId'");
   });
 
   it('encodes path parameter values', () => {
-    expect(buildPath('/files/:fileName', {query: {fileName: 'a/b c'}}).path).toBe(
-      '/files/a%2Fb%20c',
-    );
+    expect(buildPath('/files/:fileName', {query: {fileName: 'a/b c'}}).path).toBe('/files/a%2Fb%20c');
   });
 
   it('ignores extra query values when building the path', () => {

@@ -1,10 +1,11 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import type {PathifyOptions} from './options.js';
+import type {RouteTypes} from './types/extract-route-types.js';
 
 import {generatePaths} from './generate/generate-paths.js';
-import {normalizeOptions, type PathifyOptions} from './options.js';
+import {normalizeOptions} from './options.js';
 import {discoverRoutes} from './routes/discover-routes.js';
-import type {RouteTypes} from './types/extract-route-types.js';
 import {resolveRouteTypes} from './types/resolve-exported-types.js';
 
 export async function pathify(options: PathifyOptions): Promise<void> {

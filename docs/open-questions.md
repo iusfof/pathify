@@ -1,26 +1,23 @@
 # Open Questions
 
-These questions should be answered before or during implementation. They are intentionally documented instead of
-blocking the current requirements and planning pass.
+## Resolved For The Initial Implementation
 
-1. Should the npm package name be the unscoped `pathify`, or should publication use a scoped package if `pathify` is not
-   available on npm?
-2. Should `output: './consts/paths'` automatically append `.ts` or `.js` based on `mode`, or must users pass the full
-   filename including extension?
-3. Should non-index files beyond `.ts`, `.tsx`, `.js`, and `.jsx` be treated as routes?
-4. Should files with route-adjacent names such as `_app.tsx`, `_document.tsx`, `layout.tsx`, `loading.tsx`, or
-   `error.tsx` be ignored by default?
-5. How should conflicting route keys be handled, for example `foo-bar.ts` and `foo_bar.ts` both normalizing to
-   `foo_bar`?
-6. Should generated route keys preserve camelCase from folder and file names, or normalize everything to a single casing
-   convention?
-7. Should dynamic folder names support only `:param`, or also framework conventions such as `[param]` and `$param`?
-8. Should `ignore` match absolute paths, source-relative paths, POSIX-normalized paths, or all of them?
-9. Should `buildPath` throw when `query` contains extra keys that are not used by the pathname?
-10. Should `search` values support arrays, nested objects, booleans, null, and undefined, or only values accepted
-    directly by `URLSearchParams` after string conversion?
-11. Should hashes be URL-encoded by `buildPath`, or passed through unchanged?
-12. Should `Search` and `Hash` route method parameters be optional when their type permits optional values?
-13. Should generated JavaScript include JSDoc for editor hints?
-14. Should the CLI accept a config file in a later version, or stay flag-only for the first release?
-15. Should generated output include a header warning users not to edit the file manually?
+1. The package metadata uses the unscoped `pathify` name.
+2. `output` must include the full filename and extension.
+3. Route files are `.ts`, `.tsx`, `.js`, and `.jsx`.
+4. Route-adjacent framework files are not ignored by default; users can pass `ignore`.
+5. Route keys preserve alphanumeric casing and normalize non-alphanumeric separators to `_`.
+6. Dynamic segments support the `:param` convention.
+7. `ignore` matches absolute paths and POSIX-normalized source-relative paths.
+8. `buildPath` ignores extra `query` keys.
+9. `search` values are stringified through `URLSearchParams`; `undefined` values are omitted.
+10. Hashes are stored without a leading `#` and otherwise passed through unchanged.
+11. Generated `Search` and `Hash` route method parameters are required when the route exports those types.
+12. JavaScript output does not include TypeScript annotations or JSDoc.
+13. The CLI is flag-only for the first release.
+14. Generated output does not include a header.
+
+## Remaining
+
+1. Confirm npm availability for the unscoped `pathify` package before first publication.
+2. Decide whether conflicting route keys should throw during generation or follow another conflict policy.

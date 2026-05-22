@@ -54,7 +54,7 @@ export const PATHS = {
 
     expect(generated).not.toContain('type QueryValue');
     expect(generated).not.toContain(': QueryValue');
-    expect(generated).toContain("orders_orderId: (orderId) =>");
+    expect(generated).toContain('orders_orderId: (orderId) =>');
   });
 
   it('includes direct local Search and Hash types in generated TypeScript methods', async () => {

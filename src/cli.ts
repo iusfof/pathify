@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-import {pathify} from './pathify.js';
 import type {PathifyMode, PathifyOptions} from './options.js';
+
+import {pathify} from './pathify.js';
 
 type CliIo = {
   writeStdout: (value: string) => void;

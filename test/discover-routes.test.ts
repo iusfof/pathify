@@ -70,9 +70,7 @@ describe('discoverRoutes', () => {
 
 describe('createRouteModel', () => {
   it('creates a route model from a source root and route file', () => {
-    expect(
-      createRouteModel(fixturesRoot, path.join(fixturesRoot, 'orders', ':orderId', 'index.ts')),
-    ).toMatchObject({
+    expect(createRouteModel(fixturesRoot, path.join(fixturesRoot, 'orders', ':orderId', 'index.ts'))).toMatchObject({
       key: 'orders_orderId',
       pathname: '/orders/:orderId',
       params: ['orderId'],

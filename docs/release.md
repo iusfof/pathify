@@ -23,6 +23,8 @@ Before the first release:
 5. Push a version tag such as `v1.1.1`.
 6. The publish workflow starts from the tag push.
 
+The package publishes the library entry, the `pathify/build-path` subpath, the CLI binary, `README.md`, and `LICENSE`.
+
 The real `npm publish` command is currently commented out so the workflow can be validated safely. It logs the tag that
 would be published. Uncomment `npm publish` in `.github/workflows/publish.yml` after the workflow is verified.
 

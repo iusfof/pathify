@@ -16,10 +16,7 @@ export type NormalizedPathifyOptions = {
   ignore?: RegExp;
 };
 
-export function normalizeOptions(
-  options: PathifyOptions,
-  cwd: string,
-): NormalizedPathifyOptions {
+export function normalizeOptions(options: PathifyOptions, cwd: string): NormalizedPathifyOptions {
   if (!options.source) {
     throw new Error('source is required');
   }
@@ -41,8 +38,7 @@ export function normalizeOptions(
   };
 
   if (options.ignore !== undefined) {
-    normalized.ignore =
-      typeof options.ignore === 'string' ? new RegExp(options.ignore) : options.ignore;
+    normalized.ignore = typeof options.ignore === 'string' ? new RegExp(options.ignore) : options.ignore;
   }
 
   return normalized;

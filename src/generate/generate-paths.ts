@@ -12,9 +12,7 @@ export function generatePaths(
     '',
     ...(mode === 'ts' ? ['type QueryValue = string | number;', ''] : []),
     'export const PATHS = {',
-    ...routes.map((route) =>
-      generateRouteLine(route, mode, routeTypesByFilePath.get(route.filePath) ?? {}),
-    ),
+    ...routes.map((route) => generateRouteLine(route, mode, routeTypesByFilePath.get(route.filePath) ?? {})),
     '};',
     '',
   ];
@@ -23,9 +21,7 @@ export function generatePaths(
 }
 
 function generateRouteLine(route: RouteModel, mode: PathifyMode, routeTypes: RouteTypes): string {
-  const pathParams = route.params.map((param) =>
-    mode === 'ts' ? `${param}: QueryValue` : param,
-  );
+  const pathParams = route.params.map((param) => (mode === 'ts' ? `${param}: QueryValue` : param));
   const extraParams = getExtraParams(mode, routeTypes);
   const params = [...pathParams, ...extraParams];
   const queryObject = route.params.length === 0 ? undefined : `{${route.params.join(', ')}}`;
@@ -52,11 +48,7 @@ function getExtraParams(mode: PathifyMode, routeTypes: RouteTypes): string[] {
   return params;
 }
 
-function createBuildPathArgs(
-  pathname: string,
-  queryObject: string | undefined,
-  routeTypes: RouteTypes,
-): string {
+function createBuildPathArgs(pathname: string, queryObject: string | undefined, routeTypes: RouteTypes): string {
   const buildParams = [
     queryObject === undefined ? undefined : `query: ${queryObject}`,
     routeTypes.search === undefined ? undefined : 'search',

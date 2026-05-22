@@ -1,7 +1,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import type {RouteModel} from './route-model.js';
 
-import {createRouteModel, isSupportedRouteFile, type RouteModel} from './route-model.js';
+import {createRouteModel, isSupportedRouteFile} from './route-model.js';
 
 export async function discoverRoutes(source: string, ignore?: RegExp): Promise<RouteModel[]> {
   const routes = await discoverRoutesInDirectory(source, source, ignore);
@@ -9,11 +10,7 @@ export async function discoverRoutes(source: string, ignore?: RegExp): Promise<R
   return [...routes].sort(compareRoutes);
 }
 
-async function discoverRoutesInDirectory(
-  source: string,
-  directory: string,
-  ignore?: RegExp,
-): Promise<RouteModel[]> {
+async function discoverRoutesInDirectory(source: string, directory: string, ignore?: RegExp): Promise<RouteModel[]> {
   if (isIgnored(source, directory, ignore)) {
     return [];
   }

@@ -19,9 +19,7 @@ export function createRouteModel(source: string, filePath: string): RouteModel {
   const pathSegments = parsed.dir === '' ? [] : parsed.dir.split(path.sep);
   const routeSegments = parsed.name === 'index' ? pathSegments : [...pathSegments, parsed.name];
   const pathname = routeSegments.length === 0 ? '/' : `/${routeSegments.join('/')}`;
-  const params = routeSegments
-    .filter((segment) => segment.startsWith(':'))
-    .map((segment) => segment.slice(1));
+  const params = routeSegments.filter((segment) => segment.startsWith(':')).map((segment) => segment.slice(1));
 
   return {
     key: createRouteKey(routeSegments),
@@ -40,5 +38,8 @@ function createRouteKey(routeSegments: string[]): string {
 }
 
 function normalizeKeySegment(segment: string): string {
-  return segment.replace(/^:/, '').replaceAll(/[^A-Za-z0-9]+/g, '_').replaceAll(/^_|_$/g, '');
+  return segment
+    .replace(/^:/, '')
+    .replaceAll(/[^A-Za-z0-9]+/g, '_')
+    .replaceAll(/^_|_$/g, '');
 }

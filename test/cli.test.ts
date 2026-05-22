@@ -31,9 +31,7 @@ describe('runCli', () => {
     const io = createIo();
     const output = await createOutputPath('paths.ts');
 
-    await expect(
-      runCli(['--source', fixturesRoot, '--output', output, '--mode', 'json'], io),
-    ).resolves.toBe(1);
+    await expect(runCli(['--source', fixturesRoot, '--output', output, '--mode', 'json'], io)).resolves.toBe(1);
     expect(io.stderr).toContain("mode must be either 'ts' or 'js'");
   });
 
@@ -57,7 +55,7 @@ describe('runCli', () => {
     await expect(runCli(['-s', fixturesRoot, '-o', output, '-m', 'js'], io)).resolves.toBe(0);
 
     const generated = await fs.readFile(output, 'utf8');
-    expect(generated).toContain("orders_orderId: (orderId) =>");
+    expect(generated).toContain('orders_orderId: (orderId) =>');
   });
 });
 

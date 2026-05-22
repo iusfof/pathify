@@ -1,6 +1,8 @@
+import type {PathifyOptions} from '../src/index.js';
+
 import {describe, expect, it} from 'vitest';
 
-import {pathify, type PathifyOptions} from '../src/index.js';
+import {pathify} from '../src/index.js';
 import {normalizeOptions} from '../src/options.js';
 
 describe('pathify option validation', () => {
@@ -29,10 +31,7 @@ describe('pathify option validation', () => {
 
 describe('normalizeOptions', () => {
   it('resolves paths relative to the current working directory', () => {
-    const options = normalizeOptions(
-      {source: './pages', output: './consts/paths.ts'},
-      '/workspace/project',
-    );
+    const options = normalizeOptions({source: './pages', output: './consts/paths.ts'}, '/workspace/project');
 
     expect(options).toMatchObject({
       source: '/workspace/project/pages',

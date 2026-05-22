@@ -1,12 +1,9 @@
 import path from 'node:path';
+import type {RouteTypes} from './extract-route-types.js';
 
 import * as ts from 'typescript';
 
-import {
-  extractNamedRouteTypes,
-  extractRouteTypes,
-  type RouteTypes,
-} from './extract-route-types.js';
+import {extractNamedRouteTypes, extractRouteTypes} from './extract-route-types.js';
 
 type ReExportRequest = {
   exportedName: 'Search' | 'Hash';
@@ -44,8 +41,7 @@ async function resolveReExportedTypes(filePath: string): Promise<RouteTypes> {
     const resolvedTypes = await extractNamedRouteTypes(resolvedFilePath, {
       [request.exportedName === 'Search' ? 'search' : 'hash']: request.importedName,
     });
-    const resolvedType =
-      request.exportedName === 'Search' ? resolvedTypes.search : resolvedTypes.hash;
+    const resolvedType = request.exportedName === 'Search' ? resolvedTypes.search : resolvedTypes.hash;
 
     if (resolvedType === undefined) {
       throw new Error(
@@ -114,8 +110,8 @@ function resolveModuleFile(
   moduleName: string,
   compilerOptions: ts.CompilerOptions,
 ): string | undefined {
-  const resolved = ts.resolveModuleName(moduleName, containingFile, compilerOptions, ts.sys)
-    .resolvedModule?.resolvedFileName;
+  const resolved = ts.resolveModuleName(moduleName, containingFile, compilerOptions, ts.sys).resolvedModule
+    ?.resolvedFileName;
 
   return resolved === undefined ? undefined : path.normalize(resolved);
 }

@@ -19,9 +19,7 @@ describe('extractRouteTypes', () => {
   });
 
   it('extracts direct exported Search interfaces', async () => {
-    await expect(
-      extractRouteTypes(path.join(fixturesRoot, 'orders', ':orderId', 'index.ts')),
-    ).resolves.toEqual({
+    await expect(extractRouteTypes(path.join(fixturesRoot, 'orders', ':orderId', 'index.ts'))).resolves.toEqual({
       search: "{\n  tab: 'summary' | 'details';\n}",
     });
   });
@@ -29,26 +27,22 @@ describe('extractRouteTypes', () => {
 
 describe('resolveRouteTypes', () => {
   it('resolves Search and Hash re-exports through tsconfig path aliases', async () => {
-    await expect(
-      resolveRouteTypes(path.join(aliasedFixturesRoot, 'routes', 'index.ts')),
-    ).resolves.toEqual({
+    await expect(resolveRouteTypes(path.join(aliasedFixturesRoot, 'routes', 'index.ts'))).resolves.toEqual({
       search: '{a: number; b: string}',
       hash: "'hello' | 'prices' | 'faq' | 'contacts'",
     });
   });
 
   it('resolves aliased re-export names through tsconfig path aliases', async () => {
-    await expect(
-      resolveRouteTypes(path.join(aliasedFixturesRoot, 'routes', 'renamed.ts')),
-    ).resolves.toEqual({
+    await expect(resolveRouteTypes(path.join(aliasedFixturesRoot, 'routes', 'renamed.ts'))).resolves.toEqual({
       search: '{q: string}',
       hash: "'top'",
     });
   });
 
   it('throws a clear error when a re-exported type cannot be resolved', async () => {
-    await expect(
-      resolveRouteTypes(path.join(aliasedFixturesRoot, 'broken', 'index.ts')),
-    ).rejects.toThrow("Unable to resolve re-exported type 'Search'");
+    await expect(resolveRouteTypes(path.join(aliasedFixturesRoot, 'broken', 'index.ts'))).rejects.toThrow(
+      "Unable to resolve re-exported type 'Search'",
+    );
   });
 });

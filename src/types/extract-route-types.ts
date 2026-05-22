@@ -48,10 +48,7 @@ function hasExportModifier(node: ts.Node): boolean {
     : false;
 }
 
-function interfaceToTypeLiteral(
-  declaration: ts.InterfaceDeclaration,
-  sourceFile: ts.SourceFile,
-): string {
+function interfaceToTypeLiteral(declaration: ts.InterfaceDeclaration, sourceFile: ts.SourceFile): string {
   const members = declaration.members.map((member) => member.getText(sourceFile));
 
   return `{\n  ${members.join('\n  ')}\n}`;
