@@ -1,23 +1,24 @@
 {
-  "name": "library-llm-boilerplate",
+  "name": "pathify",
   "version": "0.1.0",
-  "description": "A strict TypeScript library boilerplate for npm packages built with LLM agents.",
+  "description": "Generate type-safe navigation path helpers from a file-system route tree.",
   "license": "MIT",
   "author": "Dmitriy Ermolaev",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/iusfof/library-llm-boilerplate.git"
+    "url": "git+https://github.com/iusfof/pathify.git"
   },
   "bugs": {
-    "url": "https://github.com/iusfof/library-llm-boilerplate/issues"
+    "url": "https://github.com/iusfof/pathify/issues"
   },
-  "homepage": "https://github.com/iusfof/library-llm-boilerplate#readme",
+  "homepage": "https://github.com/iusfof/pathify#readme",
   "keywords": [
     "typescript",
-    "library",
-    "boilerplate",
-    "llm-agents"
+    "path-generation",
+    "routing",
+    "typesafe",
+    "cli"
   ],
   "engines": {
     "node": ">=20"
