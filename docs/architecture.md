@@ -2,32 +2,33 @@
 
 ## Package Shape
 
-Pathify is a TypeScript library and CLI package that builds from `src/` into `dist/`.
+Pathify builds from `src/` into `dist/` with `tsup`.
 
-The published package supports both ESM and CommonJS consumers:
+Published entry points:
 
-- ESM entry: `dist/index.js`
-- CommonJS entry: `dist/index.cjs`
-- Type declarations: `dist/index.d.ts`
+- `pathify`: public API exports.
+- `pathify/build-path`: runtime helper used by generated files.
+- `pathify` CLI: exposed through the `bin.pathify` package field.
 
-The package `exports` map points consumers to the correct entry for each module system. The implementation plan also
-adds a `pathify/build-path` subpath for generated files.
+The package supports ESM and CommonJS consumers for public subpaths.
 
-## Planned Runtime Units
+## Runtime Units
 
-- Public API: validates options and coordinates route discovery, type extraction, code generation, and writing output.
-- CLI: parses command-line flags and forwards normalized options to the public API.
-- Route discovery: scans the user-provided source directory and derives route keys, pathnames, and path params.
-- Code generation: emits TypeScript or JavaScript output for the generated `PATHS` object.
-- `buildPath`: builds `{pathname, query, search, hash, path}` objects for generated route methods.
-- Type extraction: detects local `Search` and `Hash` exports first, then adds aliased import and re-export support in
-  the final implementation phase.
+- Public API: validates options, discovers routes, resolves route types, generates code, and writes output.
+- CLI: parses flags and forwards normalized options to the same public API.
+- Route discovery: scans source directories recursively and produces deterministic route models.
+- Route model: derives route keys, pathnames, and dynamic path parameter names.
+- Code generation: emits TypeScript or JavaScript `PATHS` output without a formatter dependency.
+- `buildPath`: replaces dynamic path parameters and composes search and hash values.
+- Type extraction: reads direct `Search` and `Hash` exports, then resolves re-exported aliases through the nearest
+  `tsconfig.json`.
 
 ## Build Tool
 
-`tsup` compiles the source, emits source maps, and generates declaration files. The TypeScript compiler is still used
-for strict type checking through `npm run typecheck`.
+`tsup` compiles ESM, CommonJS, source maps, and type declarations. TypeScript remains the source of truth for strict
+type checking through `npm run typecheck`.
 
 ## Runtime Dependencies
 
-Pathify currently has no runtime dependencies. Add runtime dependencies only after explicit user approval.
+Pathify currently has no external runtime dependencies. The TypeScript compiler API is used from the existing
+development dependency and bundled by the build.

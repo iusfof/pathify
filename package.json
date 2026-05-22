@@ -29,6 +29,9 @@
     "LICENSE"
   ],
   "sideEffects": false,
+  "bin": {
+    "pathify": "./dist/cli.js"
+  },
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -41,6 +44,16 @@
       "require": {
         "types": "./dist/index.d.cts",
         "default": "./dist/index.cjs"
+      }
+    },
+    "./build-path": {
+      "import": {
+        "types": "./dist/build-path.d.ts",
+        "default": "./dist/build-path.js"
+      },
+      "require": {
+        "types": "./dist/build-path.d.cts",
+        "default": "./dist/build-path.cjs"
       }
     }
   },

@@ -1,16 +1,21 @@
 # Testing
 
-## Unit Tests
+## Unit And Integration Tests
 
-Run unit tests with:
+Run tests with:
 
 ```sh
 npm run test
 ```
 
-The repository currently has no unit tests because the initial boilerplate greeting test was removed after user
-confirmation. The `test` script is configured with Vitest's `--passWithNoTests` flag until Pathify implementation tests
-are added.
+The Vitest suite covers:
+
+- option validation and normalization
+- `buildPath`
+- route discovery and route models
+- generated TypeScript and JavaScript output
+- CLI parsing and error handling
+- direct and aliased `Search` and `Hash` type resolution
 
 Run coverage with:
 
@@ -30,5 +35,5 @@ This command runs type checking, linting, formatting checks, tests, the build, a
 
 ## Package Validation
 
-`npm run package:check` verifies the package contents with `npm pack --dry-run` and checks the published package shape
-with `publint`.
+`npm run package:check` verifies package contents with `npm pack --dry-run` and checks the published package shape with
+`publint`.
