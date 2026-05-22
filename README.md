@@ -1,5 +1,9 @@
 # Pathify
 
+<p align="center">
+  <img src="./assets/pathify-logo.png" alt="Pathify logo" width="180" />
+</p>
+
 Pathify generates a `PATHS` object from a file-system route tree. It ships as a TypeScript library, a CLI, and a runtime
 `buildPath` helper used by generated files.
 

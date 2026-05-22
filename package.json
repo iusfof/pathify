@@ -24,6 +24,7 @@
     "node": ">=20"
   },
   "files": [
+    "assets",
     "dist",
     "README.md",
     "LICENSE"
