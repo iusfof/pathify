@@ -1,0 +1,63 @@
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+import {describe, expect, it} from 'vitest';
+
+import {pathify} from '../src/index.js';
+
+const testRoot = path.dirname(fileURLToPath(import.meta.url));
+const fixturesRoot = path.join(testRoot, 'fixtures', 'basic-pages');
+
+describe('pathify', () => {
+  it('writes generated TypeScript output', async () => {
+    const output = await createOutputPath('paths.ts');
+
+    await pathify({
+      source: fixturesRoot,
+      output,
+      ignore: /(^|\/)drafts(\/|$)/,
+    });
+
+    await expect(fs.readFile(output, 'utf8')).resolves.toBe(`import {buildPath} from 'pathify/build-path';
+
+type QueryValue = string | number;
+
+export const PATHS = {
+  root: () => buildPath('/'),
+  auth: () => buildPath('/auth'),
+  faq: () => buildPath('/faq'),
+  faq_foo: () => buildPath('/faq/foo'),
+  orders: () => buildPath('/orders'),
+  orders_orderId: (orderId: QueryValue) => buildPath('/orders/:orderId', {query: {orderId}}),
+  orders_orderId_details: (orderId: QueryValue) => buildPath('/orders/:orderId/details', {query: {orderId}}),
+  orders_orderId_details_detailId: (orderId: QueryValue, detailId: QueryValue) =>
+    buildPath('/orders/:orderId/details/:detailId', {query: {orderId, detailId}}),
+};
+`);
+  });
+
+  it('writes generated JavaScript output without TypeScript annotations', async () => {
+    const output = await createOutputPath('paths.js');
+
+    await pathify({
+      source: fixturesRoot,
+      output,
+      mode: 'js',
+      ignore: /(^|\/)drafts(\/|$)/,
+    });
+
+    const generated = await fs.readFile(output, 'utf8');
+
+    expect(generated).not.toContain('type QueryValue');
+    expect(generated).not.toContain(': QueryValue');
+    expect(generated).toContain("orders_orderId: (orderId) =>");
+  });
+});
+
+async function createOutputPath(fileName: string): Promise<string> {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'pathify-'));
+
+  return path.join(directory, 'nested', fileName);
+}
